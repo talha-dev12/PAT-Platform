@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # PATS Platform (MSc Prototype - Full Implementation Pass)
 
 Phishing Awareness Training and Simulation (PATS) platform built with Flask for SME employee cybersecurity training and evaluation.
