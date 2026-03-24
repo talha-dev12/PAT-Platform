@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Start Training Journey</h2>
+<p class="text-muted">Follow this sequence: Pre-Quiz -> Learning Module -> Simulated Emails -> Post-Quiz -> Results Dashboard.</p>
+<div class="row g-3 mt-2">
+    <div class="col-md-4"><a href="{{ url_for('employee.quiz', phase='pre') }}" class="card card-link p-3 text-decoration-none"><h5>1) Pre-Training Quiz</h5><p>Assess baseline phishing awareness.</p></a></div>
+    <div class="col-md-4"><a href="{{ url_for('employee.learning') }}" class="card card-link p-3 text-decoration-none"><h5>2) Learning Module</h5><p>Study common phishing warning signs with examples.</p></a></div>
+    <div class="col-md-4"><a href="{{ url_for('employee.simulations') }}" class="card card-link p-3 text-decoration-none"><h5>3) Simulations</h5><p>Practice on realistic, safe phishing email scenarios.</p></a></div>
+    <div class="col-md-4"><a href="{{ url_for('employee.quiz', phase='post') }}" class="card card-link p-3 text-decoration-none"><h5>4) Post-Training Quiz</h5><p>Measure improvement after training.</p></a></div>
+    <div class="col-md-4"><a href="{{ url_for('employee.results') }}" class="card card-link p-3 text-decoration-none"><h5>5) Results</h5><p>Review scores, clicks, and personal risk profile.</p></a></div>
+</div>
+{% endblock %}

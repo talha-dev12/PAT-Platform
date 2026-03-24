@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Email Scenario: {{ scenario.title }}</h2>
+<p class="text-muted">Inspect this message and choose an action.</p>
+<div class="card p-3 mb-3">
+    <p><strong>From:</strong> <span class="indicator-chip" data-bs-toggle="tooltip" title="{{ scenario.indicator_1 }}">{{ scenario.sender }}</span></p>
+    <p><strong>Subject:</strong> <span class="indicator-chip" data-bs-toggle="tooltip" title="{{ scenario.indicator_2 }}">{{ scenario.subject }}</span></p>
+    <div class="email-body indicator-chip" data-bs-toggle="tooltip" title="{{ scenario.indicator_3 }}">{{ scenario.body_html|safe }}</div>
+    <small class="text-muted">Hover over highlighted fields to view suspicious indicators and investigative hints.</small>
+</div>
+<form method="post" class="d-flex gap-2 flex-wrap">
+    <button class="btn btn-outline-secondary" name="action" value="open_email">Open Only</button>
+    <button class="btn btn-danger" name="action" value="click_link">Click Link</button>
+    <button class="btn btn-warning" name="action" value="download_attachment">Download Attachment</button>
+    <button class="btn btn-info" name="action" value="reply">Reply</button>
+    <button class="btn btn-success" name="action" value="mark_safe">Mark as Safe / Report</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const triggers = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    triggers.forEach((el) => new bootstrap.Tooltip(el));
+});
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Interactive Educational Module</h2>
+<p class="text-muted">Review common phishing indicators. These examples are designed for SME work contexts.</p>
+<div class="card p-3">
+    <ol>
+        <li><strong>Urgency pressure:</strong> "Act now or lose access."</li>
+        <li><strong>Authority misuse:</strong> fake manager/CEO requests.</li>
+        <li><strong>Spoofed sender:</strong> lookalike domains or misspellings.</li>
+        <li><strong>Credential prompts:</strong> asks for passwords via email links.</li>
+        <li><strong>Unexpected attachments:</strong> unknown files requesting enable macros.</li>
+        <li><strong>Financial redirection:</strong> invoice or bank-account changes.</li>
+        <li><strong>Confidentiality pressure:</strong> "Do not tell anyone."</li>
+        <li><strong>Generic greetings:</strong> "Dear user" in sensitive emails.</li>
+        <li><strong>Link mismatch:</strong> displayed text differs from destination.</li>
+        <li><strong>Off-policy requests:</strong> bypasses normal approval workflows.</li>
+    </ol>
+    <p class="mb-0">Always verify suspicious requests through approved channels (official portal, known phone number, or security reporting process).</p>
+</div>
+<form method="post" class="mt-3">
+    <button class="btn btn-success">Mark Learning as Completed</button>
+</form>
+{% endblock %}

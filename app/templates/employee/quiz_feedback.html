@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ phase|title }}-Quiz Feedback</h2>
+<p class="lead">Score: <strong>{{ score }}/{{ total }}</strong></p>
+{% for row in feedback_rows %}
+<div class="card p-3 mb-3">
+    <p><strong>{{ row.q.text }}</strong></p>
+    <p>Your answer: {{ row.selected if row.selected else "No answer" }}</p>
+    <p class="{{ 'text-success' if row.is_correct else 'text-danger' }}">
+        {{ "Correct." if row.is_correct else "Incorrect." }} Correct option: {{ row.q.correct_option }}
+    </p>
+    <p class="mb-0"><strong>Explanation:</strong> {{ row.q.explanation }}</p>
+</div>
+{% endfor %}
+<a class="btn btn-primary" href="{{ url_for('employee.start_training') }}">Back to Training Flow</a>
+{% endblock %}

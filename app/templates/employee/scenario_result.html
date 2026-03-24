@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Simulation Feedback</h2>
+<div class="alert {{ 'alert-danger' if risky else 'alert-success' }}">
+    <strong>Action:</strong> {{ action }}<br>
+    {{ feedback }}
+</div>
+<a class="btn btn-primary" href="{{ url_for('employee.simulations', phase=phase) }}">Back to Simulations</a>
+{% endblock %}

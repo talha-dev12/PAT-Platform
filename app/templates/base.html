@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PATS Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="d-flex">
+        {% if current_user.is_authenticated %}
+        <nav class="sidebar p-3">
+            <h4 class="text-white">PATS</h4>
+            <p class="text-light small mb-4">{{ current_user.full_name }}<br>{{ current_user.job_title }}</p>
+            <a href="{{ url_for('main.index') }}" class="nav-link">Dashboard</a>
+            {% if current_user.role == 'employee' %}
+                <a href="{{ url_for('employee.start_training') }}" class="nav-link">Start Training</a>
+                <a href="{{ url_for('employee.learning') }}" class="nav-link">Learning Module</a>
+                <a href="{{ url_for('employee.simulations') }}" class="nav-link">Simulations</a>
+                <a href="{{ url_for('employee.results') }}" class="nav-link">Results</a>
+            {% else %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link">Admin Dashboard</a>
+                <a href="{{ url_for('admin.run_evaluation') }}" class="nav-link">Run Evaluation Mode</a>
+                <a href="{{ url_for('admin.evaluation_results') }}" class="nav-link">Evaluation Results</a>
+            {% endif %}
+            <a href="{{ url_for('auth.logout') }}" class="nav-link mt-3">Logout</a>
+        </nav>
+        {% endif %}
+        <main class="content-wrapper p-4">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

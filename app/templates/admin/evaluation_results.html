@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Evaluation Mode Results</h2>
+{% if latest %}
+<p class="text-muted">Latest run: {{ latest.ran_at }}</p>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card p-3"><h6>Employees Simulated</h6><h3>{{ summary.employees }}</h3></div></div>
+    <div class="col-md-4"><div class="card p-3"><h6>Avg Improvement</h6><h3>{{ summary.improvement_percent }}%</h3></div></div>
+    <div class="col-md-4"><div class="card p-3"><h6>Click Reduction</h6><h3>{{ summary.click_reduction }}%</h3></div></div>
+</div>
+<div class="card p-3 mt-3">
+    <p class="mb-1">Pre avg score: {{ summary.pre_avg_score }}/10</p>
+    <p class="mb-1">Post avg score: {{ summary.post_avg_score }}/10</p>
+    <p class="mb-1">Pre click rate: {{ summary.pre_click_rate }}%</p>
+    <p class="mb-0">Post click rate: {{ summary.post_click_rate }}%</p>
+</div>
+{% else %}
+<div class="alert alert-info">No evaluation run yet. Use "Run Evaluation Mode" in the sidebar.</div>
+{% endif %}
+{% endblock %}

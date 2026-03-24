@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Training Results</h2>
+<p class="text-muted">This page compares your before/after awareness and simulation behavior.</p>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card p-3"><h6>Pre-Quiz</h6><h3>{{ pre.score if pre else '-' }}/10</h3></div></div>
+    <div class="col-md-4"><div class="card p-3"><h6>Post-Quiz</h6><h3>{{ post.score if post else '-' }}/10</h3></div></div>
+    <div class="col-md-4"><div class="card p-3"><h6>Overall Risk Score</h6><h3>{{ risk_score }}/100</h3></div></div>
+</div>
+<div class="card p-3 mt-3">
+    <h5>Phishing Click-Rate Summary</h5>
+    <p class="mb-1">Pre-training click rate: <strong>{{ click_summary.pre_rate }}%</strong></p>
+    <p class="mb-1">Post-training click rate: <strong>{{ click_summary.post_rate }}%</strong></p>
+    <p class="mb-0">Reduction: <strong>{{ click_summary.reduction }}%</strong></p>
+</div>
+<div class="mt-4">
+    <h5>Action History</h5>
+    <table class="table table-striped">
+        <thead><tr><th>Scenario</th><th>Phase</th><th>Action</th><th>Risky</th></tr></thead>
+        <tbody>
+            {% for a in actions %}
+            <tr><td>{{ a.scenario.title }}</td><td>{{ a.phase }}</td><td>{{ a.action }}</td><td>{{ "Yes" if a.was_risky else "No" }}</td></tr>
+            {% else %}
+            <tr><td colspan="4">No records available yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4">
+    <h2>PATS Evaluation Report</h2>
+    <p class="text-muted">Use browser print to export as PDF for dissertation appendix.</p>
+    <button class="btn btn-primary mb-3" onclick="window.print()">Print / Save as PDF</button>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Role</th>
+                <th>Pre Score</th>
+                <th>Post Score</th>
+                <th>Pre Click %</th>
+                <th>Post Click %</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ row.title }}</td>
+                <td>{{ row.pre }}/10</td>
+                <td>{{ row.post }}/10</td>
+                <td>{{ row.click_pre }}</td>
+                <td>{{ row.click_post }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

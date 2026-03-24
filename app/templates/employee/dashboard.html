@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Employee Dashboard</h2>
+<p class="text-muted">Track your awareness progress and phishing behavior trends.</p>
+<div class="row g-3">
+    <div class="col-md-3"><div class="card p-3"><h6>Pre-Quiz Score</h6><h3>{{ pre.score if pre else '-' }}/10</h3></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Post-Quiz Score</h6><h3>{{ post.score if post else '-' }}/10</h3></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Risk Score</h6><h3>{{ risk_score }}/100</h3></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Click Reduction</h6><h3>{{ click_summary.reduction }}%</h3></div></div>
+</div>
+<div class="mt-4">
+    <h5>Learning Status</h5>
+    <p>{{ "Completed" if learning and learning.completed else "Not completed yet" }}</p>
+    <a class="btn btn-primary" href="{{ url_for('employee.start_training') }}">Continue Training</a>
+</div>
+<div class="mt-4">
+    <h5>Recent Simulation Actions</h5>
+    <table class="table table-sm table-striped">
+        <thead><tr><th>Scenario</th><th>Action</th><th>Phase</th><th>Risky?</th></tr></thead>
+        <tbody>
+        {% for a in actions %}
+            <tr><td>{{ a.scenario.title }}</td><td>{{ a.action }}</td><td>{{ a.phase }}</td><td>{{ "Yes" if a.was_risky else "No" }}</td></tr>
+        {% else %}
+            <tr><td colspan="4">No simulation activity yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
